@@ -1,6 +1,6 @@
 # AIDaya
 
-The landing page at [aidaya.my](https://aidaya.my/): a directory of games and 3D worlds built with AI.
+The landing page at [app.aidaya.my](https://app.aidaya.my/): a directory of games and 3D worlds built with AI.
 
 Plain HTML, CSS and JavaScript, with nothing to build. GitHub Pages serves the `main` branch, so a push goes live by itself.
 
