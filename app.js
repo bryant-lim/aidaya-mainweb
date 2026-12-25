@@ -16,7 +16,7 @@ let cur = -1, gl = null;
 function pick(i) {
   if (i === cur) return;
   const p = latest[i], from = cur; cur = i;
-  document.documentElement.style.setProperty('--field', p.field); document.documentElement.style.setProperty('--ink', p.ink);
+  document.documentElement.style.setProperty('--c', p.color);
   $('kind').textContent = `${i ? 'Recent' : 'Latest'}: ${p.kind.toLowerCase().replace('3d', '3D')}`;
   $('name').setAttribute('aria-label', p.title); $('name').replaceChildren(...lines(p)); $('text').textContent = p.text;
   $('open').textContent = `${p.action} ${p.title}`; $('open').href = p.url;
@@ -25,14 +25,14 @@ function pick(i) {
   [...$('tabs').children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
   fitName(); gl?.go(from, i);
 }
-latest.forEach((p, i) => { const b = el('button', { type: 'button', textContent: p.title, onclick: () => pick(i) }); b.style.cssText = `--c:${p.field};--i:${p.ink}`; $('tabs').append(b); });
+latest.forEach((p, i) => { const b = el('button', { type: 'button', textContent: p.title, onclick: () => pick(i) }); b.style.setProperty('--c', p.color); $('tabs').append(b); });
 
 /* Directory */
 let tag = 'All';
 const cards = all.map(p => {
   const h = el('h3', {}, ...lines(p)); h.setAttribute('aria-label', p.title);
   const a = el('a', { className: 'poster', href: p.url }, el('img', { src: p.poster, alt: p.alt, width: 900, height: 1350 }), h);
-  a.style.cssText = `--p:${p.paper};--t:${p.title_ink}`;
+  a.style.setProperty('--c', p.color);
   const c = el('article', {}, a, el('a', { className: 'url', href: p.url, textContent: p.show }), el('p', { textContent: p.text }),
     el('p', { className: 'meta', textContent: `${p.kind}, updated ${day(p.updated)}${p.private ? '. Private link for now.' : ''}` }));
   c.style.viewTransitionName = 'p-' + p.id; return c;
@@ -75,6 +75,7 @@ void main(){
  float l=lens*(1.-smoothstep(.55,1.,distance(x,M)/(cell*17.)));
  float lum=dot(col,vec3(.3,.59,.11));vec3 two=mix(b?iB:iA,b?qB:qA,smoothstep(-aa,aa,lum*1.25-s*.9));
  col=mix(col,two,step(s*.98+.01,l));
+ col=mix(col,b?qB:qA,(1.-smoothstep(.30,.80,k))*.92);
  float m=smoothstep(-aa,aa,k*1.04-.02-s);if(k>.995)m=1.;if(k<.005)m=0.;
  gl_FragColor=vec4(col*m,m);}`);
   g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) throw Error('link'); g.useProgram(pr);
@@ -93,7 +94,7 @@ void main(){
     raf = 0; if (!b) return; const d = cv.width / cv.clientWidth;
     if (p < 1) p = calm.matches ? 1 : Math.min(1, (now - t0) / 950);
     lens += (want - lens) * .14; mx += (tx - mx) * .2; my += (ty - my) * .2;
-    [a || b, b].forEach((o, i) => { const s = 'AB'[i]; g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, o.t); g.uniform1i(u(s), i); g.uniform2f(u('s' + s), o.w, o.h); g.uniform1f(u('f' + s), innerWidth > 760 ? o.p.wide ?? o.p.focus : o.p.focus); g.uniform3fv(u('i' + s), hex(o.p.dot)); g.uniform3fv(u('q' + s), hex(o.p.paper)); });
+    [a || b, b].forEach((o, i) => { const s = 'AB'[i]; g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, o.t); g.uniform1i(u(s), i); g.uniform2f(u('s' + s), o.w, o.h); g.uniform1f(u('f' + s), innerWidth > 760 ? o.p.wide ?? o.p.focus : o.p.focus); g.uniform3fv(u('i' + s), hex('#0a0a0c')); g.uniform3fv(u('q' + s), hex(o.p.color)); });
     g.uniform2f(u('R'), cv.width, cv.height); g.uniform2f(u('M'), mx * d, my * d); g.uniform1f(u('p'), p); g.uniform1f(u('cell'), 11 * d); g.uniform1f(u('lens'), lens); g.uniform1f(u('tall'), innerWidth <= 760 ? 1 : 0);
     g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.TRIANGLES, 0, 3); document.body.classList.add('gl');
     if (p < 1 || Math.abs(want - lens) > .004 || Math.hypot(tx - mx, ty - my) > .4) kick();
