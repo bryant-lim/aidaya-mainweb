@@ -5,7 +5,7 @@ const PROJECTS = [
   {
     id: 'jerai', title: 'Jerai Climb', lines: ['Jerai', 'Climb'], kind: 'Racing game', updated: '2026-12-25T17:39',
     text: 'Race a Perodua Bezza up the real road to the top of Gunung Jerai: 12 km, from 21 m to 1,177 m.',
-    cat: ['Race', 'Drive'], action: 'Play', url: 'https://claude.ai/artifact/T5DVjbHQGy9g4hQzqA4xxK', show: 'claude.ai/artifact/T5DV…', private: true,
+    cat: ['Race', 'Drive'], action: 'Play', url: 'https://lumba-jerai.aidaya.my/', show: 'lumba-jerai.aidaya.my',
     photo: 'img/jerai.jpg', poster: 'img/jerai-poster.jpg', alt: 'A red sedan on a jungle hairpin with yellow and black kerbs', focus: .62, wide: .42,
     field: '#c4162c', ink: '#fff3d6', dot: '#10241d', paper: '#f3e4c0', title_ink: '#c4162c', room: .215
   },
