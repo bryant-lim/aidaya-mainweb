@@ -3,6 +3,13 @@
 // room: how much of the poster's height the title may use.
 const PROJECTS = [
   {
+    id: 'wangkelian', title: 'Lumba Wang Kelian', lines: ['Lumba', 'Wang Kelian'], kind: 'Racing game', updated: '2026-12-26T07:17',
+    text: 'Race a Proton Saga Iswara over the real hill road from Kaki Bukit to the Thai border: 12 km, no turbo, no ABS.',
+    cat: ['Race', 'Drive'], action: 'Play', url: 'https://lumba-wangkelian.aidaya.my/', show: 'lumba-wangkelian.aidaya.my',
+    photo: 'img/wangkelian.jpg', poster: 'img/wangkelian-poster.jpg', alt: 'A red Proton Saga Iswara on the road below the wooden View Point gate at Wang Kelian, Perlis', focus: .9, wide: .45,
+    field: '#f7c62b', ink: '#16255c', dot: '#10241d', paper: '#f7c62b', title_ink: '#16255c', room: .24
+  },
+  {
     id: 'jerai', title: 'Lumba Jerai', lines: ['Lumba', 'Jerai'], kind: 'Racing game', updated: '2026-12-25T17:39',
     text: 'Race a Perodua Bezza up the real road to the top of Gunung Jerai: 12 km, from 21 m to 1,177 m.',
     cat: ['Race', 'Drive'], action: 'Play', url: 'https://lumba-jerai.aidaya.my/', show: 'lumba-jerai.aidaya.my',
